@@ -643,6 +643,18 @@ body[data-page="location"] .wa-float{display:grid}
 .gal-dots button:focus-visible{outline:2px solid var(--amber);border-radius:6px}
 @media (prefers-reduced-motion:reduce){.gal-track{transition:none}}
 </style>
+<style>
+/* 导航按钮按三种语言里最长的文字定宽，切换语言时位置不变。改菜单文字时，这里也要一起改。 */
+@media (min-width:1060px){
+.site-nav>a,.site-nav>.has-menu>a{display:inline-block;text-align:center}
+.site-nav>a::before,.site-nav>.has-menu>a::before{display:block;height:0;overflow:hidden;visibility:hidden;white-space:pre}
+.site-nav>a[data-go="0"]::before{content:"Home\A Utama\A 首页"}
+.site-nav>.has-menu>a::before{content:"Products\A Produk\A 产品";padding-right:15px}
+.site-nav>a[data-go="4"]::before{content:"Services\A Perkhidmatan\A 服务"}
+.site-nav>a[data-go="5"]::before{content:"About Us\A Tentang Kami\A 关于我们"}
+.site-nav>a.nav-cta::before{content:"Contact us\A Hubungi kami\A 联系我们"}
+}
+</style>
 </head>
 <body>
 <div id="heroBg" aria-hidden="true"></div>

@@ -1,6 +1,16 @@
 /* Language: English by default, ?lang=bm or ?lang=zh. Edit the wording in D (Malay) and ZH (Chinese). */
 (() => {
-  let lang = (location.search.match(/[?&]lang=(bm|zh)\b/) || [0, 'en'])[1], busy = false;
+  /* language order: ?lang= in the address, then the visitor's last choice (remembered in this browser), then English */
+  const store = {
+    get() { try { return localStorage.getItem('rt-lang'); } catch (e) { return null; } },
+    set(v) { try { localStorage.setItem('rt-lang', v); } catch (e) { /* private mode: the ?lang= in the address still works */ } }
+  };
+  const saved = store.get();
+  let lang = (location.search.match(/[?&]lang=(bm|zh|en)\b/) || [0, /^(bm|zh)$/.test(saved) ? saved : 'en'])[1], busy = false;
+  if (lang !== 'en' && !/[?&]lang=/.test(location.search)) {
+    const q0 = new URLSearchParams(location.search); q0.set('lang', lang);
+    history.replaceState(null, '', location.pathname + '?' + q0.toString() + location.hash);
+  }
   window.__lang = lang;
   const sw = document.getElementById('langSwitch');
   const still = matchMedia('(prefers-reduced-motion: reduce)');
@@ -654,6 +664,7 @@
   const parts = () => [...document.querySelectorAll('.page.is-active > *, .site-nav > a, .site-nav > .has-menu, .counter')];
   function flip(to) {
     lang = to;
+    store.set(lang);
     const q = new URLSearchParams(location.search);
     if (lang !== 'en') q.set('lang', lang); else q.delete('lang');
     const qs = q.toString();

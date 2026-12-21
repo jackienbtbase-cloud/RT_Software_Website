@@ -720,6 +720,23 @@ html:lang(zh-CN) .opening .btn{font-weight:600}
 }
 @media (prefers-reduced-motion:reduce){#heroBg .hv,#heroBg .hv-shade{display:none}}
 #heroBg.nov .hv,#heroBg.nov .hv-shade{display:none}
+
+/* Phone polish: smaller headline and buttons, tidier chat header, fewer floating things covering the contact page */
+@media (max-width:640px){
+  .opening h1,html:lang(zh-CN) .opening h1{font-size:clamp(28px,8.3vw,36px);letter-spacing:-.025em;margin-bottom:30px}
+  .opening .btn{padding:13px 22px;font-size:16px}
+  .chat-head{flex-wrap:nowrap;padding:12px 108px 12px 14px;gap:8px;min-height:58px;font-size:12.5px;line-height:1.3}
+  .chat-head b{white-space:nowrap;font-size:15px}
+  .live-dot{flex:none}
+  .chat-log{padding:14px;gap:10px}
+  .msg{font-size:14.5px;padding:10px 13px}
+  .chips{padding:0 14px 12px;gap:6px}
+  .chips button{font-size:13px;padding:7px 12px}
+  .chat-form{padding:10px 12px}
+  body[data-page="location"] .counter{display:none}
+  .wa-float{width:44px!important;height:44px!important;left:12px!important;bottom:12px!important}
+  .wa-float svg{width:25px;height:25px}
+}
 </style>
 </head>
 <body>
@@ -1385,7 +1402,7 @@ const PRODUCTS = [
       const r = el.getBoundingClientRect();
       if (shapeKey === 'sphere') {   // phone home: the ball sits in the empty space above the headline
         const top = r.top + pages[cur].scrollTop, room = top - HEAD;
-        slotBox = { x: W * .5, y: HEAD + room / 2 - pages[cur].scrollTop, r: clamp(room * .6, 36, W * .37), a: 1 };
+        slotBox = { x: W * .5, y: HEAD + room / 2 - pages[cur].scrollTop, r: clamp(room * .64, 36, W * .385), a: 1 };
       } else {
         slotBox = r.width > 40 && r.height > 40 ? { x: r.left + r.width / 2, y: r.top + r.height / 2, r: Math.min(r.width, r.height) * .48, a: 1 } : null;
       }
@@ -1584,8 +1601,8 @@ const PRODUCTS = [
 
     if (mapMix > .02) {
       /* Southeast Asia: coastlines as particle lines, network links between cities, labels and the RT mark. Fixed in place, no mouse effect. */
-      const alpha = mapMix * L.a, sd = clamp(R / 300, .75, 1.4), gx = u => L.x + u * R, gy = v => L.y + v * R;
-      const key = [L.x | 0, L.y | 0, R | 0, homeLeft | 0].join();
+      const alpha = mapMix * L.a, small = R < 220, sd = small ? 1.15 : clamp(R / 300, .75, 1.4), ka = small ? 1.7 : 1, gx = u => L.x + u * R, gy = v => L.y + v * R;
+      const key = [L.x | 0, L.y | 0, R | 0, homeLeft | 0, small ? 1 : 0].join();
       if (key !== seaKey) {
         seaKey = key;
         const c = { lineB: new Path2D(), lineG: new Path2D(), gold: new Path2D(), goldHalo: new Path2D(), b: [new Path2D(), new Path2D(), new Path2D()], links: [] };
@@ -1609,10 +1626,10 @@ const PRODUCTS = [
       cx.save(); cx.lineCap = 'round'; cx.lineJoin = 'round';
       /* coastlines: the western ones fade out behind the headline */
       const gr = cx.createLinearGradient(homeLeft - 170, 0, homeLeft + 130, 0);
-      gr.addColorStop(0, `rgba(100,190,255,${(.03 * alpha).toFixed(3)})`); gr.addColorStop(1, `rgba(100,190,255,${(.28 * alpha).toFixed(3)})`);
+      gr.addColorStop(0, `rgba(100,190,255,${(.03 * alpha).toFixed(3)})`); gr.addColorStop(1, `rgba(100,190,255,${(Math.min(.6, .28 * ka) * alpha).toFixed(3)})`);
       cx.strokeStyle = gr; cx.lineWidth = .9 * sd; cx.stroke(c.lineB);
       cx.strokeStyle = `rgba(255,196,80,${(.55 * alpha).toFixed(3)})`; cx.lineWidth = 1.2 * sd; cx.stroke(c.lineG);
-      [.8, .45, .16].forEach((a, k) => { cx.fillStyle = `rgba(120,200,255,${(a * alpha).toFixed(3)})`; cx.fill(c.b[k]); });
+      [.8, .45, .16].forEach((a, k) => { cx.fillStyle = `rgba(120,200,255,${(Math.min(1, a * ka) * alpha).toFixed(3)})`; cx.fill(c.b[k]); });
       cx.fillStyle = `rgba(255,190,70,${(.14 * alpha).toFixed(3)})`; cx.fill(c.goldHalo);
       cx.fillStyle = `rgba(255,212,110,${(.95 * alpha).toFixed(3)})`; cx.fill(c.gold);
       /* slow bright particles travelling along the coastlines */

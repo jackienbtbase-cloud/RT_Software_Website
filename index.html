@@ -1464,7 +1464,7 @@ const PRODUCTS = [
         const h = pages[cur].querySelector('h1'); let left = W * .45;
         if (h) { const g = document.createRange(); g.selectNodeContents(h); left = g.getBoundingClientRect().right + 12; }
         const r = clamp((W - 8 - left + 260) / 2.56, W * .16, ah * .46); homeLeft = left;
-        return { x: W - 8 - r * 1.28, y: HEAD + ah * .5 - sc, r, a: 1 };
+        return { x: W - 8 - r * 1.28, y: HEAD + ah * .41 - sc, r, a: 1 };
       }
       homeLeft = W >= 700 ? W * .45 : -300;
       if (W >= 700)  return { x: W * .66, y: HEAD + ah * .72 - sc, r: Math.min(W * .25, ah * .4), a: .9 };
@@ -1685,12 +1685,6 @@ const PRODUCTS = [
           cx.save(); cx.globalAlpha = fa; cx.translate(0, fy); if (fb > .2) cx.filter = `blur(${fb.toFixed(1)}px)`;
           cx.shadowColor = 'rgba(3,12,22,.95)'; cx.shadowBlur = 6; cx.fillText(window.__t ? window.__t(text) : text, x + ox + 42 * sd, y + oy + 4); cx.restore();
         });
-        /* two quiet binary streams at the right edge */
-        cx.font = `500 10px ${FONT}`; cx.textAlign = 'center';
-        [W - 20, W - 38].forEach((bx, ci) => { for (let r = 0; r < 22; r++) {
-          cx.fillStyle = `rgba(110,200,255,${((.05 + .2 * Math.abs(Math.sin(r * .7 + ci))) * alpha).toFixed(3)})`;
-          cx.fillText(((r * 7 + ci * 3 + Math.floor(time * .35 * calm + r * .3)) % 5 < 2) ? '1' : '0', bx, L.y + R * .5 + r * 10);
-        } });
       }
       cx.restore();
     }
@@ -1877,6 +1871,9 @@ const FAQ = [
   { keys: ['什么是lorrylink', '什么是 rt lorrylink', 'lorrylink是什么', 'apa itu lorrylink', 'apa itu rt lorrylink', 'what is lorrylink', 'what is rt lorrylink', 'lorrylink', 'lorry link'], zh: "RT LorryLink 是我们的货运派单平台。客户下配送订单，注册运输商接单或还价，PO、DO 和发票都关联在每张订单上。在这里打开：<a href=\"https://rtlorrylink.netlify.app/\" target=\"_blank\" rel=\"noopener\">rtlorrylink.netlify.app</a>。",
     a: 'RT LorryLink is our freight dispatch platform. Customers place a delivery order, registered transporters accept it or send a counter-offer, and the PO, DOs and invoice stay linked to each job. You can open it here: <a href="https://rtlorrylink.netlify.app/" target="_blank" rel="noopener">rtlorrylink.netlify.app</a>.',
     bm: "RT LorryLink ialah platform penghantaran kargo kami. Pelanggan membuat pesanan penghantaran, pengangkut berdaftar menerimanya atau menghantar tawaran balas, dan PO, DO serta invois kekal dipautkan pada setiap kerja. Buka di sini: <a href=\"https://rtlorrylink.netlify.app/\" target=\"_blank\" rel=\"noopener\">rtlorrylink.netlify.app</a>." },
+  { keys: ['怎么出价', '如何出价', '怎么竞价', '如何竞价', '怎么投标', '如何投标', 'cara bida', 'cara membida', 'nak bida', 'how to bid', 'how do i bid', 'how can i bid', 'place a bid', 'submit a bid', 'make a bid'], zh: '先在应用中注册为运输商并确认电邮。然后打开可接的订单，按标价接单或提交还价。还价 1 小时内有效，送货日期须在原日期的 3 天内。<a href="https://rtlorrylink.netlify.app/" target="_blank" rel="noopener">打开 RT LorryLink</a>。',
+    a: 'Register in the app as a transporter and confirm your email. Then open an available job and either accept it at the posted price or send a counter-offer. A counter-offer is valid for 1 hour, and its delivery date must be within 3 days of the original date. <a href="https://rtlorrylink.netlify.app/" target="_blank" rel="noopener">Open RT LorryLink</a>.',
+    bm: 'Daftar dalam aplikasi sebagai pengangkut dan sahkan e-mel anda. Kemudian buka kerja yang tersedia, terima pada harga yang disiarkan atau hantar tawaran balas. Tawaran balas sah selama 1 jam dan tarikh penghantarannya mesti dalam 3 hari daripada tarikh asal. <a href="https://rtlorrylink.netlify.app/" target="_blank" rel="noopener">Buka RT LorryLink</a>.' },
   { keys: ['竞价', '出价', '拍卖', '怎么运作', 'bidaan', 'bida', 'lelong', 'bagaimana ia berfungsi', 'harga turun', 'bidding', 'bid', 'reverse bidding', 'how does it work', 'how it works', 'price go down'], zh: "这是反向拍卖。一般拍卖价格越叫越高，这里是运输商互相竞争、价格往下走。客户发布订单，RT 团队审核后运输商出价，再由 RT 团队指派最合适的运输商。",
     a: 'It is a reverse auction. In a normal auction the price goes up, but here transporters compete and the price goes down. The customer posts a job, the RT team reviews it, transporters bid, and the RT team assigns the best fit.',
     bm: "Ia lelongan terbalik. Dalam lelongan biasa harga naik, tetapi di sini pengangkut bersaing dan harga turun. Pelanggan menyiarkan kerja, pasukan RT menyemaknya, pengangkut membida, dan pasukan RT memberikan kerja kepada yang paling sesuai." },
@@ -1907,15 +1904,65 @@ const FAQ = [
   { keys: ['电话', '号码', '联系方式', '邮箱', '电邮', 'telefon', 'nombor', 'hubungi', 'e-mel', 'phone', 'call you', 'telephone', 'number', 'email address', 'contact', 'whatsapp', 'wa.me'], zh: "您可以 WhatsApp <a href=\"https://wa.me/60106650461\" target=\"_blank\" rel=\"noopener\">+60 10-665 0461</a>、致电 <a href=\"tel:+60361501701\">03-6150 1701</a>，或发邮件至 <a href=\"mailto:rtss.sdnbhd@gmail.com\">rtss.sdnbhd@gmail.com</a>。",
     a: 'You can WhatsApp us on <a href="https://wa.me/60106650461" target="_blank" rel="noopener">+60 10-665 0461</a>, call <a href="tel:+60361501701">03-6150 1701</a> or email <a href="mailto:rtss.sdnbhd@gmail.com">rtss.sdnbhd@gmail.com</a>.',
     bm: "Anda boleh WhatsApp kami di <a href=\"https://wa.me/60106650461\" target=\"_blank\" rel=\"noopener\">+60 10-665 0461</a>, telefon <a href=\"tel:+60361501701\">03-6150 1701</a> atau e-mel <a href=\"mailto:rtss.sdnbhd@gmail.com\">rtss.sdnbhd@gmail.com</a>." },
-  { keys: ['你们是谁', '公司', '关于', 'siapa anda', 'tentang', 'syarikat', 'who are you', 'about', 'company', 'rentak tegap', 'rt software'], zh: "RT Software Solutions 是位于 Selangor Petaling Jaya 的软件公司，由 Rentak Tegap Sdn. Bhd. 经营。我们为企业开发网站和应用，也做自己的产品。",
+  { keys: ['你们是谁', '公司', '关于', 'siapa anda', 'tentang', 'syarikat', 'who are you', 'what are you', 'about', 'company', 'rentak tegap', 'rt software'], zh: "RT Software Solutions 是位于 Selangor Petaling Jaya 的软件公司，由 Rentak Tegap Sdn. Bhd. 经营。我们为企业开发网站和应用，也做自己的产品。",
     a: 'RT Software Solutions is a software company in Petaling Jaya, Selangor, run by Rentak Tegap Sdn. Bhd. We build websites and apps for businesses, and our own products too.',
     bm: "RT Software Solutions ialah syarikat perisian di Petaling Jaya, Selangor, dikendalikan oleh Rentak Tegap Sdn. Bhd. Kami membina laman web dan aplikasi untuk perniagaan, serta produk kami sendiri." },
-  { keys: ['机器人', '真人', '人工', 'awak robot', 'anda manusia', 'orang sebenar', 'are you a bot', 'are you ai', 'are you human', 'real person'], zh: "我是本页面的自动助手 RT AI。简单问题我可以回答，复杂的会用电邮转给我们的团队。",
+  { keys: ['机器人', '你是真人', '是真人吗', '人工智能', 'awak robot', 'anda manusia', 'orang sebenar', 'are you a bot', 'are you ai', 'are you human'], zh: "我是本页面的自动助手 RT AI。简单问题我可以回答，复杂的会用电邮转给我们的团队。",
     a: 'I am RT AI, an automated assistant on this page. I can answer quick questions, and anything harder goes to our team by email.',
-    bm: "Saya RT AI, pembantu automatik di halaman ini. Saya boleh menjawab soalan ringkas, dan soalan yang lebih rumit dihantar kepada pasukan kami melalui e-mel." }
+    bm: "Saya RT AI, pembantu automatik di halaman ini. Saya boleh menjawab soalan ringkas, dan soalan yang lebih rumit dihantar kepada pasukan kami melalui e-mel." },
+
+  /* ---- Added entries. escalate:true also offers the "send to our team" form. ---- */
+  { keys: ['人工客服', '转人工', '找人工', '找真人', '要真人', '想找真人', 'talk to a person', 'talk to someone', 'speak to someone', 'speak to a person', 'speak to a human', 'talk to a human', 'talk to a real person', 'speak to a real person', 'real person', 'a real person', 'real human', 'human agent', 'talk to your team', 'talk to team', 'bercakap dengan orang', 'cakap dengan orang', 'hubungi pasukan'], escalate: true, zh: "好的。请在下面留下您的联系方式和留言，我们的团队会用电邮回复您。",
+    a: 'Of course. Leave your details and message below and our team will email you back.',
+    bm: "Baik. Tinggalkan butiran dan mesej anda di bawah, dan pasukan kami akan membalas melalui e-mel." },
+  { keys: ['free', 'is it free', 'free to use', 'is lorrylink free', 'lorrylink fee', 'service fee', 'any fee', 'how much to use', 'commission', 'subscription', 'lorrylink费用', 'lorrylink 费用', 'lorrylink收费', 'lorrylink 收费', '使用费', '收费', '免费', '佣金', '订阅', 'adakah percuma', 'percuma', 'yuran', 'komisen', 'langganan'], escalate: true, zh: 'RT LorryLink 的收费请向我们的团队查询。您可以 WhatsApp +60 10-665 0461，或在这里留言。',
+    a: 'Please contact our team about fees for RT LorryLink. You can WhatsApp +60 10-665 0461 or leave a message here.',
+    bm: 'Sila hubungi pasukan kami tentang bayaran RT LorryLink. Anda boleh WhatsApp +60 10-665 0461 atau tinggalkan mesej di sini.' },
+  { keys: ['project cost', 'how much does a project cost', 'how much does a website cost', 'how much does an app cost', 'website cost', 'app cost', 'how much to build', 'price of a website', 'how much does it cost to build', 'price', 'prices', 'pricing', 'how much for a website', 'how much for an app', 'website price', 'app price', 'cost of a website', 'cost of an app', 'build cost', 'get a quote', 'quotation', '项目多少钱', '网站多少钱', '做网站多少钱', '报价', '费用', 'harga projek', 'berapa kos', 'berapa harga laman web', 'sebut harga', 'kos projek'], escalate: true, zh: "费用要看您的需求。请告诉我们您的项目，我们会给您清楚的报价。",
+    a: 'It depends on what you need. Tell us about your project and we will send you a clear quote.',
+    bm: "Ia bergantung pada keperluan anda. Ceritakan tentang projek anda dan kami akan menghantar sebut harga yang jelas." },
+  { keys: ['how long does a project take', 'how long does it take to build', 'how long to build', 'how long will it take to build', 'project timeline', 'build time', '项目要多久', '要多久', '多久', '多长时间', '做网站要多久', '做一个网站要多久', '多久能做好', '要多久做好', 'berapa lama projek', 'berapa lama untuk bina', 'tempoh siap'], zh: "小型项目通常需要 5 天到 2 周，中型项目 1 到 3 周，大型项目 2 周或以上。开始前我们会和您约定时间，并在过程中让您看到进度。",
+    a: 'Small projects usually take 5 days to 2 weeks, medium projects 1 to 3 weeks, and large projects 2 weeks or more. We agree a timeline with you before we start and show you progress along the way.',
+    bm: "Projek kecil biasanya mengambil 5 hari hingga 2 minggu, projek sederhana 1 hingga 3 minggu, dan projek besar 2 minggu atau lebih. Kami bersetuju dengan garis masa bersama anda sebelum bermula dan menunjukkan kemajuan sepanjang jalan." },
+  { keys: ['business system', 'business systems', 'dashboard', 'dashboards', 'qr inventory', 'inventory', 'automation', 'workflow', 'spreadsheet', 'approval', '业务系统', '仪表板', '报表', '库存', '自动化', 'sistem perniagaan', 'papan pemuka', 'inventori', 'automasi', 'aliran kerja'], zh: "我们做业务系统：用实时报表代替散乱的表格，用 QR 扫码管理库存和出货，也可以把发票、审批和 WhatsApp 提醒自动化。",
+    a: 'We build business systems such as live dashboards instead of scattered spreadsheets, QR inventory with mobile scanning for stock and dispatch, and automation for invoices, approvals and WhatsApp alerts.',
+    bm: "Kami membina sistem perniagaan seperti papan pemuka langsung untuk menggantikan hamparan data yang bertaburan, inventori QR dengan imbasan mudah alih untuk stok dan penghantaran, serta automasi untuk invois, kelulusan dan amaran WhatsApp." },
+  { keys: ['whatsapp alert', 'whatsapp automation', 'whatsapp integration', 'integrate whatsapp', 'whatsapp system', 'whatsapp bot', 'work with whatsapp', 'whatsapp notification', 'whatsapp job', 'whatsapp blast', 'share jobs', 'whatsapp提醒', 'whatsapp 提醒', 'whatsapp通知', 'whatsapp 通知', 'whatsapp自动', 'whatsapp 自动', 'amaran whatsapp', 'automasi whatsapp', 'bot whatsapp'], zh: "可以。我们会把 WhatsApp 提醒和任务分享做进业务系统。例如在 RT LorryLink 里，一键就能把订单摘要图片和预订链接分享到运输商群组，司机接单或出价时我们的团队也会收到 WhatsApp 通知。",
+    a: 'Yes. We build WhatsApp alerts and job sharing into business systems. In RT LorryLink, for example, you can share a job summary image and booking link to transporter groups in one click, and our team is alerted on WhatsApp when a driver accepts or bids.',
+    bm: "Boleh. Kami membina amaran WhatsApp dan perkongsian kerja ke dalam sistem perniagaan. Dalam RT LorryLink, contohnya, anda boleh berkongsi imej ringkasan kerja dan pautan tempahan ke kumpulan pengangkut dengan satu klik, dan pasukan kami dimaklumkan melalui WhatsApp apabila pemandu menerima atau membida." },
+  { keys: ['demo', 'try the demo', 'live demo', 'a demo', 'the demo', 'see demo', 'demo of', 'lorrylink demo', 'demo lorrylink', 'try lorrylink', 'try it out', 'sample data', '演示', '试用', '试玩', 'cuba demo', 'cuba lorrylink', 'cuba sendiri'], zh: "可以。在“产品”页面点 Try the demo，就能在浏览器里试玩 RT LorryLink。它只用示例数据，不会发送或保存任何内容。",
+    a: 'Yes. On the Products page, tap Try the demo to play with RT LorryLink in your browser. It uses sample data only, and nothing is sent or saved.',
+    bm: "Boleh. Di halaman Produk, tekan Try the demo untuk mencuba RT LorryLink dalam pelayar anda. Ia hanya menggunakan data contoh, dan tiada apa dihantar atau disimpan." },
+  { keys: ['multi drop', 'multi-drop', 'drop-offs', 'drop offs', 'many drop', 'multiple drop', 'multiple stops', 'multi stop', 'how many drop', 'drop-off locations', 'more than one drop', 'many stops', '多点', '多个卸货', '几个卸货点', '多站', 'berbilang lokasi', 'banyak lokasi hantar', 'berapa lokasi hantar'], zh: "可以。一张订单可以是单点，也可以最多有 5 个卸货点。每个卸货点都有自己的现场联络人，并需要上传各自的签收 DO，订单才算完成。",
+    a: 'Yes. A job can have a single drop or up to 5 drop-off locations. Each stop stores its own site contact and needs its own signed Delivery Order (DO) uploaded before the job is complete.',
+    bm: "Boleh. Satu kerja boleh ada satu lokasi hantar atau sehingga 5 lokasi hantar. Setiap perhentian menyimpan hubungan tapaknya sendiri dan memerlukan Delivery Order (DO) bertandatangan sendiri dimuat naik sebelum kerja selesai." },
+  { keys: ['download invoice', 'download my invoice', 'delivery order', 'purchase order', 'upload po', 'upload do', 'signed do', 'po and do', 'po do invoice', 'paperwork', '下载发票', '送货单', '采购单', '上传do', '上传 do', '单据', 'dokumen', 'muat naik do', 'muat turun invois', 'pesanan belian'], zh: "每张订单都会把客户的 PO、签收的 DO 和发票关联在一起。货主上传 PO、送达后收到 DO、下载发票，并可按月份搜索和下载。运输商在每个卸货点用手机拍照上传签收的 DO。",
+    a: 'Each job keeps the customer PO, the signed DOs and the invoice linked together. Shippers upload the PO, receive DOs on delivery and download the invoice, and everything is easy to search by month. Transporters snap and upload the signed DO on mobile at each drop-off.',
+    bm: "Setiap kerja memautkan PO pelanggan, DO bertandatangan dan invois bersama. Penghantar barang memuat naik PO, menerima DO semasa penghantaran dan memuat turun invois, serta mudah dicari mengikut bulan. Pengangkut mengambil gambar dan memuat naik DO bertandatangan melalui telefon di setiap lokasi hantar." },
+  { keys: ['rating', 'ratings', 'star rating', 'performance', 'on-time', 'on time', 'track record', 'cancellation', '评分', '星级', '准时', '表现', '评价', 'penarafan', 'prestasi', 'tepat masa', 'bintang'], zh: "RT LorryLink 会记录每个运输商的准时送达率、完成趟数、取消次数和客户星级评分，方便把回头订单交给表现最好的车队。送达后客户也可以给这趟评分。",
+    a: 'RT LorryLink tracks each transporter on on-time delivery rate, completed trips, cancellations and customer star ratings, so repeat shipments can go to the best-performing fleets. After delivery, customers can rate the trip.',
+    bm: "RT LorryLink menjejak setiap pengangkut mengikut kadar penghantaran tepat masa, bilangan trip siap, pembatalan dan penarafan bintang pelanggan, supaya penghantaran berulang boleh diberikan kepada armada terbaik. Selepas penghantaran, pelanggan boleh menilai trip tersebut." },
+  { keys: ['browse jobs', 'open loads', 'open jobs', 'find jobs', 'find loads', 'see jobs', 'how to get jobs', '接单', '找货', '看订单', 'cari kerja', 'kerja terbuka'], zh: "已注册的运输商可以浏览开放的订单，查看清楚的路线、货物详情和预算。可以按标价接单，或提出自己的价格和送货日期（3 天范围内）。中标后能看到完整的现场联络资料，并在每个卸货点用手机上传签收的 DO，累积自己的评分。",
+    a: 'Registered transporters browse open loads with clear routes, cargo details and budgets. You can accept at the listed rate or send your own price and preferred delivery date within a 3-day window. Once awarded, you see the full site contact details, upload the signed DO at each drop-off on mobile, and build your rating.',
+    bm: "Pengangkut berdaftar melayari muatan terbuka dengan laluan, butiran kargo dan bajet yang jelas. Anda boleh menerima pada harga yang disiarkan atau menghantar harga dan tarikh penghantaran sendiri dalam tempoh 3 hari. Setelah dianugerahkan, anda melihat butiran hubungan tapak sepenuhnya, memuat naik DO bertandatangan di setiap lokasi hantar melalui telefon, dan membina penarafan anda." },
+  { keys: ['which languages', 'what languages', 'do you speak', 'chinese version', 'bahasa melayu', 'on mobile', 'mobile phone', 'download the app', 'install the app', 'is there an app', 'android app', 'iphone app', 'on my phone', '支持什么语言', '有中文', '有英文', '语言', '手机上', '能用手机', '安装', 'muat turun aplikasi', 'dalam telefon', 'boleh guna telefon'], zh: "RT LorryLink 可以在手机或电脑的浏览器里使用，并能即时切换英文和马来文。本网站有英文、马来文和中文版本。",
+    a: 'RT LorryLink runs in any mobile or desktop browser and switches instantly between English and Bahasa Melayu. This website is available in English, Bahasa Melayu and Chinese.',
+    bm: "RT LorryLink boleh digunakan dalam mana-mana pelayar mudah alih atau desktop dan bertukar serta-merta antara Bahasa Inggeris dan Bahasa Melayu. Laman web ini tersedia dalam Bahasa Inggeris, Bahasa Melayu dan Bahasa Cina." },
+  { keys: ['outside petaling jaya', 'work with teams', 'across malaysia', 'online or in person', 'other states', 'outside selangor', 'outstation', 'luar selangor', 'seluruh malaysia', '全马', '其他州', '外地', '马来西亚各地'], zh: "我们位于雪兰莪八打灵再也，与全马各地的团队合作，可以线上或面对面。",
+    a: 'We are in Petaling Jaya, Selangor, and work with teams across Malaysia, online or in person.',
+    bm: "Kami berpusat di Petaling Jaya, Selangor, dan bekerjasama dengan pasukan di seluruh Malaysia, secara dalam talian atau bersemuka." },
+  { keys: ['my details', 'my data', 'personal data', 'privacy', 'privacy policy', 'sell my', 'pdpa', 'data protection', 'terms and conditions', '隐私', '个人资料', '个人数据', '条款', 'privasi', 'data peribadi', 'syarat'], zh: "我们只用您提供的资料来回复您，不会出售。完整说明请看<a href=\"privacy.html\">隐私政策</a>和<a href=\"terms.html\">条款</a>。",
+    a: 'We only use the details you send to reply to you, and we do not sell them. The full details are in our <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms</a>.',
+    bm: "Kami hanya menggunakan butiran yang anda hantar untuk membalas anda dan tidak menjualnya. Butiran penuh ada dalam <a href=\"privacy.html\">Dasar Privasi</a> dan <a href=\"terms.html\">Terma</a> kami." },
+  { keys: ['registration number', 'company number', 'ssm', 'company registration', 'reg no', '公司注册', '注册号', 'no pendaftaran', 'nombor pendaftaran syarikat'], zh: "RT Software Solutions 由 Rentak Tegap Sdn. Bhd. (1597507-K) 经营。",
+    a: 'RT Software Solutions is run by Rentak Tegap Sdn. Bhd. (1597507-K).',
+    bm: "RT Software Solutions dikendalikan oleh Rentak Tegap Sdn. Bhd. (1597507-K)." },
+  { keys: ['hours', 'opening hours', 'business hours', 'office hours', 'what time do you open', 'when are you open', 'are you open', 'working hours', '营业时间', '几点开门', '办公时间', '上班时间', 'waktu operasi', 'waktu pejabat', 'jam operasi', 'bila buka', 'pukul berapa buka'], escalate: true, zh: '我们的办公时间是周一至周五，上午 8:30 至下午 5:30。其他时间可以 WhatsApp 或在这里留言。',
+    a: 'Our office hours are Monday to Friday, 8:30am to 5:30pm. Outside those hours, you can WhatsApp us or leave a message here.',
+    bm: 'Waktu pejabat kami ialah Isnin hingga Jumaat, 8.30 pagi hingga 5.30 petang. Di luar waktu itu, anda boleh WhatsApp kami atau tinggalkan mesej di sini.' }
 ];
 /* Questions like these always go to a person, because the answer depends on the visitor's details. */
-const HARD = /\b(quote|quotation|estimate|budget|how much (is|for|does|would)|cost|pricing|deadline|timeline|partner(ship)?|career|vacanc|hiring|invoice|refund|complain|bug|error|not working|urgent|contract|sebut harga|bajet|berapa|kos|kerjasama|jawatan|kerja kosong|aduan|masalah|rosak|segera|kontrak|mesyuarat|integrat|api|custom|proposal|meeting|demo)\b/i;
+const HARD = /\b(quote|quotation|estimate|budget|how much (is|for|does|would)|cost|pricing|deadline|timeline|partner(ship)?|career|vacanc\w*|hiring|invoice|refund|complain\w*|bug|error|not working|urgent|contract|sebut harga|bajet|berapa|kos|kerjasama|jawatan|kerja kosong|aduan|masalah|rosak|segera|kontrak|mesyuarat|integrat\w*|api|custom|proposal|meeting)\b/i;
 
 (() => {
   const $ = id => document.getElementById(id);
@@ -1948,21 +1995,21 @@ const HARD = /\b(quote|quotation|estimate|budget|how much (is|for|does|would)|co
   const faqText = f => f.a;
 
   function localAnswer(q) {
-    const t = ' ' + q.toLowerCase().replace(/[^\p{L}\p{N}_\s@.-]/gu, ' ').replace(/\s+/g, ' ').trim() + ' ';
-    if (/^\s*((hi|hello|hey|hai|helo|salam|selamat|good (morning|afternoon|evening))\b|你好|您好|哈[喽啰])/.test(t)) return { html: 'Hello! Ask me about RT LorryLink, our websites and apps, or how to reach us.' };
+    const t = ' ' + q.toLowerCase().replace(/\bu\b/g, 'you').replace(/\br\b/g, 'are').replace(/[^\p{L}\p{N}_\s@.-]/gu, ' ').replace(/\s+/g, ' ').trim() + ' ';
+    if (t.trim().split(' ').length <= 3 && t.trim().length <= (/[\u4e00-\u9fff]/.test(t) ? 6 : 24) && /^\s*((hi|hello|hey|hai|helo|salam|selamat|good (morning|afternoon|evening))\b|你好|您好|哈[喽啰])/.test(t)) return { html: 'Hello! Ask me about RT LorryLink, our websites and apps, or how to reach us.' };
     if (/\b(thanks|thank you|terima kasih|tq)\b/.test(t)) return { html: 'You are welcome! Ask me anything else, or send a message to our team if you need a person.' };
     let best = null, bestScore = 0;
     for (const f of FAQ) {
       let s = 0;
       for (const k of f.keys) {
         const hit = /[^\x00-\x7f]/.test(k) ? t.includes(k) : t.includes(' ' + k);
-        if (hit) s += k.includes(' ') || /[\u4e00-\u9fff]/.test(k) ? 3 : (k.length >= 6 ? 2 : 1);
+        if (hit) s += (t.trim() === k) ? 3 : (k.includes(' ') || /[\u4e00-\u9fff]/.test(k) ? 3 : (k.length >= 6 || (k === 'bid' && t.includes(' bid ')) ? 2 : 1));
       }
       if (s > bestScore) { bestScore = s; best = f; }
     }
-    if (best && bestScore >= 3) return { html: faqText(best) };
+    if (best && bestScore >= 3) return { html: faqText(best), escalate: !!best.escalate };
     if (HARD.test(q) || /报价|价钱|费用|多少钱|预算|合作|招聘|投诉|故障|紧急|合同|定制|会议/.test(q)) return { html: 'That depends on your details, so it is best answered by a person on our team. I can send your question to them by email.', escalate: true };
-    if (best && bestScore >= 2) return { html: faqText(best) };
+    if (best && bestScore >= 2) return { html: faqText(best), escalate: !!best.escalate };
     return { html: 'I am not sure about that one, and I do not want to guess. I can pass it to our team, and they will email you back.', escalate: true };
   }
 
@@ -2467,6 +2514,7 @@ const HARD = /\b(quote|quotation|estimate|budget|how much (is|for|does|would)|co
 .lbx-view{flex:1;min-height:0;overflow:auto;display:flex;padding:0 14px;overscroll-behavior:contain}
 .lbx-view img{margin:auto;max-width:100%;max-height:100%;cursor:zoom-in}
 .lbx-view.full img{max-width:none;max-height:none;width:max(100%,1600px);cursor:zoom-out}
+.chat, .chat *{scrollbar-width:thin;scrollbar-color:rgba(169,188,205,.35) transparent}
 </style>
 <div class="lbx" id="lbx" hidden role="dialog" aria-modal="true" aria-label="RT LorryLink screenshots">
   <div class="lbx-top"><b id="lbxCap"></b><button type="button" id="lbxClose">Close ✕</button></div>
